@@ -15,11 +15,12 @@ function DeviceMetrics({dataFromDevice}){
                 </div>
                 <div className='run-time' >
                     <p>Runtime:</p>
-                    <p>0:12:49</p>
+                    <p>{dataFromDevice.RunTime.RunTime}</p>
+                    
                 </div>
                 <div className='bandwidth' >
-                    <p>Band Width:</p>
-                    <p>125</p>
+                    <p>- - - :</p>
+                    <p>- - -</p>
                 </div>
 
             </div>

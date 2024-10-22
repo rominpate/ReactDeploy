@@ -60,7 +60,8 @@ function Dashboard() {
         DeviceName:    {DeviceName: '-'},
         cpuLoad:       {cpuLoad: '-'},
         deviceVariant: {deviceVariant: '-'},
-        SerialNumber:  {SerialNumber: '-'}
+        SerialNumber:  {SerialNumber: '-'},
+        RunTime:       {RunTime: '-'}
       });
 
     //console.log('dashboard', dataFromDevice);

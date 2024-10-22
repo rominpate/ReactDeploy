@@ -7,29 +7,29 @@ import '../styles/TargetModule.css';
 import Led from './Led';
 
 function TargetModule({addLogMessage, setDataFromDevice, dataFromDevice}) {
-
+    
     function getStatus(sts) {
         switch (sts) {
             case '0': return  "none" ;
-            case '1': return "No connection" ;
+            case '1': return  "No connection" ;
             case '2': return  "M/S conf. mismatch" ;
             case '3': return  "Ping timeout" ;
             case '5': return  "Operational";
             case '6': return  "Not existent";
-            default: return  "Unknown status" ;
+            default:  return  "Unknown status" ;
         }
     };
 
     function getCANStatus(sts) {
         switch (sts) {
             case 'n/a': return  "unconfigured" ;
-            case '8': return  "bus off" ;
-            case '16': return "init mode" ;
-            case '4': return  "warning level" ;
-            case '2': return  "data overrun" ;
-            case '1': return  "tx pending"; ;
-            case '32': return  "error passive";
-            default: return  "running" ;
+            case '8':   return  "bus off" ;
+            case '16':  return  "init mode" ;
+            case '4':   return  "warning level" ;
+            case '2':   return  "data overrun" ;
+            case '1':   return  "tx pending"; ;
+            case '32':  return  "error passive";
+            default:    return  "running" ;
         }
     };
     
@@ -37,6 +37,17 @@ function TargetModule({addLogMessage, setDataFromDevice, dataFromDevice}) {
         var currNum = val % 0x10000;
         var totlNum = Math.floor(val / 0x10000);
         return `${currNum}/ ${totlNum}`;
+    }
+
+    function convertSeconds(seconds) {
+        const days = Math.floor(seconds / (24 * 3600));
+        seconds %= 24 * 3600;
+        const hours = Math.floor(seconds / 3600);
+        seconds %= 3600;
+        const minutes = Math.floor(seconds / 60);
+        seconds %= 60;
+        
+        return `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
 
     // Initialize the WebSocket ref with null
@@ -73,12 +84,13 @@ function TargetModule({addLogMessage, setDataFromDevice, dataFromDevice}) {
                 sessionStorage.setItem("wsConnected", "true"); // Save connection status
 
                 ws.current.onmessage = function(ev) {
+
                     var data = JSON.parse(ev.data);
                     console.log(`TargetModule >>onessage >>data : ${data}`)
                     //console.log(data[53]);
 
                     const parsedData = data.map(item => item.split('=')[1]);
-                    //console.log(`TargetModule >>onessage >>parsedData : ${parsedData}`)
+                    // console.log(`TargetModule >>onessage >>parsedData : ${parsedData}`)
 
                     // Extract values after '=' for each string and assign it to parseData in array format.
                     //parsedData = [[0]'CAN_1_RX_Counter',            [1]'CAN_2_RX_Counter',         [2]'CAN_3_RX_Counter',    [3]'CAN_4_RX_Counter',
@@ -189,6 +201,9 @@ function TargetModule({addLogMessage, setDataFromDevice, dataFromDevice}) {
                             },
                             SerialNumber:{
                                 SerialNumber:  data[55]
+                            },
+                            RunTime:{
+                                RunTime:  convertSeconds(data[56])
                             }
                         }
                     });
